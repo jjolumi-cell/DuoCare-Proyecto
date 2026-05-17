@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.AppointmentDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Detalles de la cita">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <Label Text="Detalles de la cita"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Frame Padding="20" CornerRadius="16" BackgroundColor="#1E1E1E">
+
+            <VerticalStackLayout Spacing="12">
+
+                <Label Text="{Binding Appointment.Date, StringFormat='Fecha: {0:dddd, d MMMM HH:mm}'}"
+                       FontSize="18"
+                       TextColor="White" />
+
+                <Label Text="{Binding Appointment.Status, StringFormat='Estado: {0}'}"
+                       FontSize="18"
+                       TextColor="White" />
+
+                <Label Text="Ubicación:"
+                       FontSize="18"
+                       TextColor="White" />
+
+                <Label Text="{Binding Appointment.Latitude, StringFormat='Latitud: {0}'}"
+                       FontSize="16"
+                       TextColor="#CCCCCC" />
+
+                <Label Text="{Binding Appointment.Longitude, StringFormat='Longitud: {0}'}"
+                       FontSize="16"
+                       TextColor="#CCCCCC" />
+
+                <Label Text="{Binding Appointment.SenderId, StringFormat='Creador: {0}'}"
+                       FontSize="16"
+                       TextColor="#CCCCCC" />
+
+                <Label Text="{Binding Appointment.ReceiverId, StringFormat='Receptor: {0}'}"
+                       FontSize="16"
+                       TextColor="#CCCCCC" />
+
+            </VerticalStackLayout>
+
+        </Frame>
+
+    </VerticalStackLayout>
+
+</ContentPage>

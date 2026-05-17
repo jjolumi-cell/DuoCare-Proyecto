@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.VerCitasPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:Duocare.ViewModels"
+    x:Name="Root"
+    BackgroundColor="#050B12">
+
+    <ContentPage.BindingContext>
+        <viewmodels:VerCitasViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="26" Spacing="36">
+
+            <!-- TÍTULO -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Mis Citas"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White" />
+
+                <BoxView HeightRequest="2"
+                         WidthRequest="110"
+                         BackgroundColor="#7FB3D5"
+                         CornerRadius="2"
+                         HorizontalOptions="Start" />
+            </VerticalStackLayout>
+
+            <!-- LISTA -->
+            <CollectionView ItemsSource="{Binding Appointments}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <!-- TARJETA PREMIUM CON SEPARACIÓN REAL -->
+                        <Border BackgroundColor="#0D1622"
+                                Stroke="#1E293B"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 22"
+                                Padding="24"
+                                Margin="0,20">
+
+                            <Border.Shadow>
+                                <Shadow Brush="#00000066"
+                                        Offset="0,10"
+                                        Radius="22"
+                                        Opacity="0.45" />
+                            </Border.Shadow>
+
+                            <VerticalStackLayout Spacing="20">
+
+                                <!-- FECHA -->
+                                <Label Text="{Binding Date, StringFormat='{}{0:dddd, d MMMM HH:mm}'}"
+                                       FontSize="17"
+                                       FontAttributes="Bold"
+                                       TextColor="White" />
+
+                                <!-- DIRECCIÓN -->
+                                <HorizontalStackLayout Spacing="12">
+                                    <Label Text="📍"
+                                           FontSize="16" />
+                                    <Label Text="{Binding Address}"
+                                           FontSize="15"
+                                           TextColor="#B0B0B0"
+                                           LineBreakMode="WordWrap" />
+                                </HorizontalStackLayout>
+
+                                <!-- SEPARADOR -->
+                                <BoxView HeightRequest="1"
+                                         BackgroundColor="#1E293B"
+                                         Opacity="0.35" />
+
+                                <!-- BOTONES (NO TOCADOS) -->
+                                <HorizontalStackLayout Spacing="16">
+
+                                    <Button Text="Ver ubicación"
+                                            BackgroundColor="#7FB3D5"
+                                            TextColor="Black"
+                                            CornerRadius="12"
+                                            Command="{Binding BindingContext.OpenMapCommand, Source={x:Reference Root}}"
+                                            CommandParameter="{Binding}" />
+
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

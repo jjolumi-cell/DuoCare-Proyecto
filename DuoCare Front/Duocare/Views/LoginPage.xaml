@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:Duocare.ViewModels"
+    BackgroundColor="{StaticResource BackgroundPrimary}">
+
+    <ContentPage.BindingContext>
+        <viewModels:LoginViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid>
+
+        <ScrollView>
+            <Grid Padding="40"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Center"
+                  MaximumWidthRequest="1400"
+                  MinimumWidthRequest="1100">
+
+                <!-- CONTENEDOR PRINCIPAL -->
+                <Border BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource TextSecondary}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 30"
+                        Padding="0">
+
+                    <Grid ColumnDefinitions="1*,1.2*">
+
+                        <!-- PANEL IZQUIERDO (ARREGLADO) -->
+                        <Grid Grid.Column="0"
+                              BackgroundColor="{StaticResource CardBackground}"
+                              Padding="40"
+                              VerticalOptions="Center">
+
+                            <VerticalStackLayout Spacing="28"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="Center">
+
+                                <!-- ICONO LEGAL -->
+                                <Border WidthRequest="150"
+                                        HeightRequest="150"
+                                        Stroke="{StaticResource ButtonPrimary}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="Transparent"
+                                        StrokeShape="RoundRectangle 75"
+                                        Padding="0">
+
+                                    <Label Text="⚖"
+                                           FontSize="70"
+                                           TextColor="{StaticResource ButtonPrimary}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+
+                                <!-- TÍTULO -->
+                                <Label HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap">
+
+                                    <Label.FormattedText>
+                                        <FormattedString>
+
+                                            <Span Text="Tu tranquilidad, "
+                                                  TextColor="{StaticResource TextPrimary}"
+                                                  FontSize="30"
+                                                  FontAttributes="Bold" />
+
+                                            <Span Text="nuestra "
+                                                  TextColor="{StaticResource ButtonPrimary}"
+                                                  FontSize="30"
+                                                  FontAttributes="Bold" />
+
+                                            <Span Text="prioridad"
+                                                  TextColor="{StaticResource TextPrimary}"
+                                                  FontSize="30"
+                                                  FontAttributes="Bold" />
+
+                                        </FormattedString>
+                                    </Label.FormattedText>
+
+                                </Label>
+
+                                <!-- SUBTÍTULO -->
+                                <Label Text="Accede a tu espacio personal para gestionar&#10;tu proceso de divorcio con total confidencialidad."
+                                       FontSize="18"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       HorizontalTextAlignment="Center"
+                                       LineBreakMode="WordWrap" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <!-- PANEL DERECHO -->
+                        <Grid Grid.Column="1"
+                              Padding="60,50"
+                              VerticalOptions="Center">
+
+                            <VerticalStackLayout Spacing="24">
+
+                                <!-- LOGO -->
+                                <HorizontalStackLayout Spacing="14">
+
+                                    <Border WidthRequest="48"
+                                            HeightRequest="48"
+                                            Background="{StaticResource ButtonPrimary}"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="0">
+
+                                        <Label Text="D"
+                                               FontAttributes="Bold"
+                                               FontSize="28"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="White" />
+                                    </Border>
+
+                                    <Label Text="Duocare"
+                                           FontSize="34"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center"
+                                           TextColor="{StaticResource TextPrimary}" />
+                                </HorizontalStackLayout>
+
+                                <Label Text="Bienvenido de nuevo"
+                                       FontSize="32"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource ButtonPrimary}" />
+
+                                <Label Text="Inicia sesión para continuar con tu proceso"
+                                       FontSize="20"
+                                       TextColor="{StaticResource TextSecondary}" />
+
+                                <!-- EMAIL -->
+                                <Border BackgroundColor="{StaticResource BackgroundPrimary}"
+                                        Stroke="{StaticResource TextSecondary}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 16"
+                                        Padding="18,6">
+
+                                    <Entry Placeholder="Correo electrónico"
+                                           Text="{Binding Email}"
+                                           PlaceholderColor="{StaticResource TextSecondary}"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           Keyboard="Email"
+                                           BackgroundColor="Transparent" />
+                                </Border>
+
+                                <!-- CONTRASEÑA -->
+                                <Border BackgroundColor="{StaticResource BackgroundPrimary}"
+                                        Stroke="{StaticResource TextSecondary}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 16"
+                                        Padding="18,6">
+
+                                    <Entry Placeholder="Contraseña"
+                                           IsPassword="True"
+                                           Text="{Binding Password}"
+                                           PlaceholderColor="{StaticResource TextSecondary}"
+                                           TextColor="{StaticResource TextPrimary}"
+                                           BackgroundColor="Transparent" />
+                                </Border>
+
+                                <!-- BOTÓN LOGIN -->
+                                <Button Text="Iniciar sesión"
+                                        Command="{Binding LoginCommand}"
+                                        HeightRequest="62"
+                                        CornerRadius="18"
+                                        FontSize="22"
+                                        FontAttributes="Bold"
+                                        TextColor="White"
+                                        BackgroundColor="{StaticResource ButtonPrimary}" />
+
+                                <!-- ENLACES -->
+                                <Grid ColumnDefinitions="*,Auto,*"
+                                      Margin="0,12,0,0">
+
+                                    <Label Text="¿Olvidaste tu contraseña?"
+                                           TextColor="{StaticResource ButtonPrimary}"
+                                           FontSize="16">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ForgotPasswordCommand}" />
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                    <Label Grid.Column="1"
+                                           Text="o"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalOptions="Center"
+                                           Margin="20,0" />
+
+                                    <HorizontalStackLayout Grid.Column="2"
+                                                           HorizontalOptions="End"
+                                                           Spacing="5">
+
+                                        <Label Text="¿No tienes cuenta?"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="16" />
+
+                                        <Label Text="Regístrate"
+                                               TextColor="{StaticResource ButtonPrimary}"
+                                               FontSize="16">
+                                            <Label.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding RegisterCommand}" />
+                                            </Label.GestureRecognizers>
+                                        </Label>
+
+                                    </HorizontalStackLayout>
+
+                                </Grid>
+
+                                <!-- FOOTER -->
+                                <HorizontalStackLayout HorizontalOptions="Center"
+                                                       Margin="0,30,0,0"
+                                                       Spacing="10">
+
+                                    <Label Text="🛡"
+                                           FontSize="18" />
+
+                                    <Label Text="Plataforma segura y confidencial"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           FontSize="15" />
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

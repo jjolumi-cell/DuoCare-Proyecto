@@ -1,0 +1,127 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Duocare.Services;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Media;
+using Microsoft.Maui.Storage;
+using System.IO;
+using System;
+
+namespace Duocare.ViewModels;
+
+public partial class RegisterViewModel : ObservableObject
+{
+    [ObservableProperty] private string email = string.Empty;
+    [ObservableProperty] private string password = string.Empty;
+    [ObservableProperty] private string confirmPassword = string.Empty;
+    [ObservableProperty] private string passwordStatus = string.Empty;
+    [ObservableProperty] private string userName = string.Empty;
+
+    private ImageSource _userPhoto = "default_avatar.png";
+    public ImageSource UserPhoto
+    {
+        get => _userPhoto;
+        set => SetProperty(ref _userPhoto, value);
+    }
+
+    private string? _photoPath;
+
+    public IRelayCommand RegisterCommand { get; }
+    public IAsyncRelayCommand PickPhotoCommand { get; }
+
+    private readonly ApiServices _api = new ApiServices();
+
+    public RegisterViewModel()
+    {
+        RegisterCommand = new RelayCommand(OnRegister);
+        PickPhotoCommand = new AsyncRelayCommand(PickPhotoAsync);
+
+        PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName is nameof(Password) or nameof(ConfirmPassword))
+                ValidatePassword();
+        };
+    }
+
+    private void ValidatePassword()
+    {
+        if (string.IsNullOrWhiteSpace(Password) || string.IsNullOrWhiteSpace(ConfirmPassword))
+        {
+            PasswordStatus = string.Empty;
+            return;
+        }
+
+        PasswordStatus = Password == ConfirmPassword ? "Coincide" : "No coincide";
+    }
+
+    private async Task PickPhotoAsync()
+    {
+        var photo = await MediaPicker.PickPhotoAsync();
+        if (photo == null) return;
+
+        var localPath = Path.Combine(FileSystem.AppDataDirectory, photo.FileName);
+
+        using var stream = await photo.OpenReadAsync();
+        using var fileStream = File.OpenWrite(localPath);
+        await stream.CopyToAsync(fileStream);
+
+        _photoPath = localPath;
+        UserPhoto = ImageSource.FromFile(localPath);
+    }
+
+    private async void OnRegister()
+    {
+        if (PasswordStatus != "Coincide" ||
+            string.IsNullOrWhiteSpace(Email) ||
+            string.IsNullOrWhiteSpace(UserName))
+        {
+            await Application.Current.MainPage.DisplayAlert("Error", "Revisa los datos", "Aceptar");
+            return;
+        }
+
+        try
+        {
+            await _api.RegisterAsync(new RegisterRequest(
+                Email.Trim(),
+                UserName.Trim(),
+                Password,
+                ConfirmPassword
+            ));
+
+            var emailKey = Email.Trim().ToLowerInvariant();
+
+            // Guardar usuario actual
+            Preferences.Set("CurrentUserEmail", emailKey);
+
+            // Guardar nombre global y por email (para que no se pierda)
+            Preferences.Set("UserName", UserName.Trim());
+            Preferences.Set($"UserName_{emailKey}", UserName.Trim());
+
+            // Foto (si existe)
+            if (!string.IsNullOrEmpty(_photoPath))
+            {
+                Preferences.Set($"UserPhoto_{emailKey}", _photoPath);
+                Preferences.Set("CurrentUserPhotoPath", _photoPath);
+            }
+            else
+            {
+                Preferences.Remove("CurrentUserPhotoPath");
+            }
+
+            Preferences.Set("ProfileCompleted", false);
+
+            await Application.Current.MainPage.DisplayAlert(
+                "Correcto",
+                "Usuario registrado. Revisa tu correo para confirmar la cuenta.",
+                "Aceptar"
+            );
+
+            // VOLVER ATRAS (RegisterPage a LoginPage) SIN USAR SHELL
+            await Application.Current.MainPage.Navigation.PopAsync();
+        }
+        catch (Exception ex)
+        {
+            await Application.Current.MainPage.DisplayAlert("Error", ex.Message, "Aceptar");
+        }
+    }
+}

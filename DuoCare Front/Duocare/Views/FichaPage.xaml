@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Duocare.Views.FichaPage"
+             BackgroundColor="#0B0F19">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="28">
+
+            <!-- TITULO -->
+            <Label Text="Mi Ficha"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   TextColor="#FFFFFF"
+                   HorizontalOptions="Start" />
+
+            <!-- SECCION NIÑO -->
+            <Frame x:Name="ChildSection"
+                   IsVisible="False"
+                   BackgroundColor="#111827"
+                   CornerRadius="22"
+                   Padding="24"
+                   HasShadow="True">
+
+                <Frame.Shadow>
+                    <Shadow Brush="#00000066"
+                            Offset="0,8"
+                            Radius="18"
+                            Opacity="0.55" />
+                </Frame.Shadow>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- TITULO -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🧒" FontSize="32" />
+                        <Label Text="Ficha del Niño"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="#4F46E5" />
+                    </HorizontalStackLayout>
+
+                    <!-- DATOS -->
+                    <Grid ColumnDefinitions="120,*" RowSpacing="14">
+
+                        <Label Text="Nombre:" Grid.Column="0" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="ChildNameLabel" Grid.Column="1" TextColor="#9CA3AF"/>
+
+                        <Label Text="Edad:" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="ChildAgeLabel" Grid.Column="1" Grid.Row="1" TextColor="#9CA3AF"/>
+
+                        <Label Text="Alergias:" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="ChildAllergiesLabel" Grid.Column="1" Grid.Row="2" TextColor="#9CA3AF"/>
+
+                        <Label Text="Condiciones:" Grid.Column="0" Grid.Row="3" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="ChildConditionsLabel" Grid.Column="1" Grid.Row="3" TextColor="#9CA3AF"/>
+
+                        <Label Text="Medicación:" Grid.Column="0" Grid.Row="4" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="ChildMedicationLabel" Grid.Column="1" Grid.Row="4" TextColor="#9CA3AF"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!--  SECCION MASCOTA -->
+            <Frame x:Name="PetSection"
+                   IsVisible="False"
+                   BackgroundColor="#111827"
+                   CornerRadius="22"
+                   Padding="24"
+                   HasShadow="True">
+
+                <Frame.Shadow>
+                    <Shadow Brush="#00000066"
+                            Offset="0,8"
+                            Radius="18"
+                            Opacity="0.55" />
+                </Frame.Shadow>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- TITULO -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🐶" FontSize="32" />
+                        <Label Text="Ficha de Mascota"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="#6366F1" />
+                    </HorizontalStackLayout>
+
+                    <!-- DATOS -->
+                    <Grid ColumnDefinitions="120,*" RowSpacing="14">
+
+                        <Label Text="Nombre:" Grid.Column="0" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetNameLabel" Grid.Column="1" TextColor="#9CA3AF"/>
+
+                        <Label Text="Especie:" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetSpeciesLabel" Grid.Column="1" Grid.Row="1" TextColor="#9CA3AF"/>
+
+                        <Label Text="Raza:" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetBreedLabel" Grid.Column="1" Grid.Row="2" TextColor="#9CA3AF"/>
+
+                        <Label Text="Edad:" Grid.Column="0" Grid.Row="3" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetAgeLabel" Grid.Column="1" Grid.Row="3" TextColor="#9CA3AF"/>
+
+                        <Label Text="Alergias:" Grid.Column="0" Grid.Row="4" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetAllergiesLabel" Grid.Column="1" Grid.Row="4" TextColor="#9CA3AF"/>
+
+                        <Label Text="Medicación:" Grid.Column="0" Grid.Row="5" FontAttributes="Bold" TextColor="#E5E7EB"/>
+                        <Label x:Name="PetMedicationLabel" Grid.Column="1" Grid.Row="5" TextColor="#9CA3AF"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Duocare.ViewModels"
+    BackgroundColor="{StaticResource BackgroundPrimary}">
+
+    <ContentPage.BindingContext>
+        <vm:DashboardViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="40">
+
+            <!-- CABECERA WOW -->
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Panel principal"
+                       FontSize="34"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                <Label Text="Gestiona tus notas, acuerdos y recordatorios con claridad y tranquilidad."
+                       FontSize="17"
+                       TextColor="{StaticResource TextSecondary}"
+                       LineHeight="1.3" />
+
+            </VerticalStackLayout>
+
+            <!-- TARJETA PRINCIPAL -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource TextSecondary}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 26"
+                    Padding="30">
+
+                <VerticalStackLayout Spacing="32">
+
+                    <!-- TÍTULO + BOTÓN AÑADIR -->
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Notas importantes"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+
+                            <Label Text="Organiza tus ideas y recordatorios clave."
+                                   FontSize="15"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+
+                        <!-- BOTÓN + WOW -->
+                        <Border WidthRequest="54"
+                                HeightRequest="54"
+                                BackgroundColor="{StaticResource ButtonPrimary}"
+                                StrokeShape="RoundRectangle 27"
+                                Padding="0"
+                                Grid.Column="1"
+                                HorizontalOptions="End">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding AddNoteCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Label Text="+"
+                                   FontSize="30"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                    </Grid>
+
+                    <!-- LISTA DE NOTAS -->
+                    <CollectionView x:Name="NotesCollection"
+                                    ItemsSource="{Binding Notes}"
+                                    SelectionMode="None">
+
+                        <!-- EMPTY VIEW PREMIUM -->
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Padding="20" Spacing="10" HorizontalOptions="Center">
+                                <Label Text="No hay notas todavía"
+                                       FontSize="18"
+                                       TextColor="{StaticResource TextSecondary}" />
+                                <Label Text="Pulsa el botón + para añadir tu primera nota."
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <!-- CARD DE NOTA WOW -->
+                                <Border BackgroundColor="{StaticResource BackgroundPrimary}"
+                                        Stroke="{StaticResource TextSecondary}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 22"
+                                        Padding="24"
+                                        Margin="0,18">
+
+                                    <VerticalStackLayout Spacing="24">
+
+                                        <!-- CONTENIDO DE LA NOTA -->
+                                        <HorizontalStackLayout Spacing="20">
+
+                                            <!-- EMOJI ✔️ / ⭕ -->
+                                            <Label FontSize="32"
+                                                   VerticalOptions="Center"
+                                                   Text="{Binding IsDone, Converter={StaticResource BoolToEmojiConverter}}">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=ToggleNoteCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
+
+                                            <!-- TEXTO -->
+                                            <Label Text="{Binding Text}"
+                                                   TextColor="{StaticResource TextPrimary}"
+                                                   FontSize="19"
+                                                   LineHeight="1.45"
+                                                   Opacity="{Binding IsDone, Converter={StaticResource BoolToOpacityConverter}}" />
+                                        </HorizontalStackLayout>
+
+                                        <!-- BOTONES -->
+                                        <HorizontalStackLayout Spacing="16">
+
+                                            <Border BackgroundColor="{StaticResource ButtonPrimary}"
+                                                    StrokeShape="RoundRectangle 14"
+                                                    Padding="18,10">
+
+                                                <Label Text="Editar"
+                                                       TextColor="White"
+                                                       FontSize="15"
+                                                       FontAttributes="Bold">
+                                                    <Label.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=EditNoteCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                    </Label.GestureRecognizers>
+                                                </Label>
+                                            </Border>
+
+                                            <Border BackgroundColor="#EF4444"
+                                                    StrokeShape="RoundRectangle 14"
+                                                    Padding="18,10">
+
+                                                <Label Text="Eliminar"
+                                                       TextColor="White"
+                                                       FontSize="15"
+                                                       FontAttributes="Bold">
+                                                    <Label.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DashboardViewModel}}, Path=DeleteNoteCommand}"
+                                                            CommandParameter="{Binding}" />
+                                                    </Label.GestureRecognizers>
+                                                </Label>
+                                            </Border>
+
+                                        </HorizontalStackLayout>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

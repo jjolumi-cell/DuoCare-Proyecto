@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Duocare.ViewModels"
+    BackgroundColor="{StaticResource BackgroundPrimary}">
+
+    <ContentPage.BindingContext>
+        <vm:SettingsViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="28">
+
+            <!-- TÍTULO -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Ajustes"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}" />
+
+                <Label Text="Configura tu experiencia en Duocare"
+                       FontSize="14"
+                       TextColor="{StaticResource TextSecondary}" />
+            </VerticalStackLayout>
+
+            <!-- TARJETA DE PREFERENCIAS -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource DividerColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="22">
+
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="⚙️"
+                               FontSize="24" />
+                        <Label Text="Preferencias"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Notificaciones"
+                               FontSize="16"
+                               TextColor="{StaticResource TextPrimary}"
+                               VerticalOptions="Center" />
+                        <Switch Grid.Column="1"
+                                IsToggled="{Binding NotificationsEnabled}" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA DE CUENTA -->
+            <Border BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource DividerColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="22">
+
+                    <!-- TÍTULO NORMAL -->
+                    <HorizontalStackLayout Spacing="12">
+                        <Label Text="👤"
+                               FontSize="24" />
+                        <Label Text="Gestión de cuenta"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}" />
+                    </HorizontalStackLayout>
+
+                    <!-- BOTONES PREMIUM -->
+                    <VerticalStackLayout Spacing="14">
+
+                        <!-- CAMBIAR CONTRASEÑA -->
+                        <Border BackgroundColor="#7FB3D5"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="16"
+                                HorizontalOptions="Fill">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangePasswordCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Cambiar contraseña"
+                                   TextColor="Black"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+
+                        <!-- CAMBIAR NOMBRE -->
+                        <Border BackgroundColor="#7FB3D5"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="16"
+                                HorizontalOptions="Fill">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeNameCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Cambiar nombre"
+                                   TextColor="Black"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+
+                        <!-- CAMBIAR FOTO -->
+                        <Border BackgroundColor="#7FB3D5"
+                                StrokeShape="RoundRectangle 20"
+                                Padding="16"
+                                HorizontalOptions="Fill">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChangeProfilePhotoCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Cambiar foto de perfil"
+                                   TextColor="Black"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   HorizontalTextAlignment="Center" />
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

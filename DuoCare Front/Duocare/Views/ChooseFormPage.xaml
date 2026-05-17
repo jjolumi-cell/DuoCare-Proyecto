@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.ChooseFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="{StaticResource BackgroundPrimary}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25">
+
+            <Label Text="¿Qué ficha quieres crear?"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalOptions="Center"
+                   Padding="0,0,0,10" />
+
+            <!-- FICHA NIÑO -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="18"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ficha de Niño"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="Crea una ficha con datos médicos y personales del niño."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}" />
+
+                    <Button Text="Crear Ficha de Niño"
+                            BackgroundColor="{StaticResource ButtonPrimary}"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="48"
+                            Command="{Binding OpenChildFormCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- FICHA MASCOTA -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="18"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ficha de Mascota"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="Incluye información médica y cuidados de tu mascota."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}" />
+
+                    <Button Text="Crear Ficha de Mascota"
+                            BackgroundColor="{StaticResource ButtonPrimary}"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="48"
+                            Command="{Binding OpenPetFormCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- FICHA COMBINADA -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   Padding="18"
+                   HasShadow="False">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ficha Combinada"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" />
+
+                    <Label Text="Registra información del niño y su mascota juntos."
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondary}" />
+
+                    <Button Text="Crear Ficha Combinada"
+                            BackgroundColor="{StaticResource ButtonPrimary}"
+                            TextColor="White"
+                            CornerRadius="14"
+                            HeightRequest="48"
+                            Command="{Binding OpenCombinedFormCommand}" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

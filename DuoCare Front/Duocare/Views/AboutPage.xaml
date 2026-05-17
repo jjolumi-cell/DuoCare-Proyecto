@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#060B17">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="32">
+
+            <!-- CABECERA -->
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="Duocare"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center" />
+
+                <Label Text="Gestión familiar unificada"
+                       FontSize="14"
+                       TextColor="#94A3B8"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <!-- TARJETA 1 -->
+            <Border BackgroundColor="#0F172A"
+                    Stroke="#1E293B"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📘"
+                               FontSize="26" />
+                        <Label Text="¿Qué es Duocare?"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#A5B4FC" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Una plataforma creada para que familias separadas o compartidas gestionen información de niños, mascotas y acuerdos desde un único lugar."
+                           TextColor="#CBD5E1"
+                           FontSize="15"
+                           LineHeight="1.45" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA 2 -->
+            <Border BackgroundColor="#0F172A"
+                    Stroke="#1E293B"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="⚙️"
+                               FontSize="26" />
+                        <Label Text="Tecnología"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#A5B4FC" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Construida con .NET MAUI y arquitectura MVVM, garantizando rendimiento, escalabilidad y una experiencia fluida en cualquier dispositivo."
+                           TextColor="#CBD5E1"
+                           FontSize="15"
+                           LineHeight="1.45" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA 3 -->
+            <Border BackgroundColor="#0F172A"
+                    Stroke="#1E293B"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="22">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🔒"
+                               FontSize="26" />
+                        <Label Text="Privacidad"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#A5B4FC" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Toda la información se almacena de forma local y segura, manteniendo tus datos protegidos y accesibles solo para ti."
+                           TextColor="#CBD5E1"
+                           FontSize="15"
+                           LineHeight="1.45" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TARJETA DE VERSIÓN -->
+            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                <Label Text="Versión 1.0.0"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#94A3B8" />
+
+                <Label Text="Creado con dedicación y cariño."
+                       FontSize="13"
+                       TextColor="#E2E8F0"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

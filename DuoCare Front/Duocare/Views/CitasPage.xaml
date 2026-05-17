@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Duocare.Views.CitasPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Duocare.ViewModels"
+    xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
+    BackgroundColor="#050B12"
+    Title="Citas">
+
+    <ContentPage.BindingContext>
+        <vm:AppointmentsViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid Padding="18"
+          RowSpacing="12"
+          RowDefinitions="Auto,Auto,2*,Auto">
+
+        <Label Grid.Row="0"
+               Text="📍 Citas"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="White" />
+
+        <Frame Grid.Row="1"
+               BackgroundColor="#112233"
+               CornerRadius="18"
+               Padding="14">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Entry Placeholder="Título (ej: Entrega, Recogida, Reunión...)"
+                       Text="{Binding Title}"
+                       TextColor="White"
+                       PlaceholderColor="#8899AA"/>
+
+                <Entry Placeholder="Correo del receptor"
+                       Text="{Binding ReceiverEmail}"
+                       Keyboard="Email"
+                       TextColor="White"
+                       PlaceholderColor="#8899AA"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <DatePicker Grid.Column="0"
+                                Date="{Binding Date}"
+                                TextColor="White" />
+
+                    <TimePicker Grid.Column="1"
+                                Time="{Binding Time}"
+                                Format="HH:mm"
+                                TextColor="White" />
+
+                </Grid>
+
+                <Editor Placeholder="Notas (opcional)"
+                        Text="{Binding Notes}"
+                        TextColor="White"
+                        PlaceholderColor="#8899AA"
+                        AutoSize="TextChanges"/>
+
+                <Label Text="{Binding SelectedLocationText}"
+                       TextColor="#D0D0D0"
+                       LineBreakMode="WordWrap"/>
+
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="2"
+               BackgroundColor="#0D1622"
+               CornerRadius="18"
+               Padding="0"
+               HasShadow="True">
+
+            <mapsui:MapView x:Name="Map" />
+
+        </Frame>
+
+        <Button Grid.Row="3"
+                Text="Guardar cita"
+                Command="{Binding SaveCommand}"
+                BackgroundColor="#7FB3D5"
+                TextColor="Black"
+                CornerRadius="14"
+                HeightRequest="48"/>
+
+    </Grid>
+</ContentPage>
